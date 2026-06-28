@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: #0D0F14;
+  color: #C8CEDF;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #13161C;
+}
+::-webkit-scrollbar-thumb {
+  background: #3A4055;
+  border-radius: 3px;
+}
+
+/* Score bar animation */
+@keyframes growBar {
+  from { width: 0%; }
+  to { width: var(--score-width); }
+}
+
+.score-bar {
+  animation: growBar 1s ease forwards;
+  animation-delay: var(--delay, 0s);
+  width: 0%;
+}
+
+/* Glow effects */
+.glow-invest {
+  box-shadow: 0 0 40px rgba(0, 208, 132, 0.15);
+}
+.glow-pass {
+  box-shadow: 0 0 40px rgba(255, 77, 109, 0.15);
+}
+.glow-watch {
+  box-shadow: 0 0 40px rgba(255, 181, 71, 0.15);
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Scan line effect on result card */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
